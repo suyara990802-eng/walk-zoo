@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>走走動物園</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="手機網頁小遊戲：在公園或校園的不同地點貼上 QR code，掃描後完成護眼、活動、深呼吸或打招呼的小任務來餵養陸、海、空三種生物，每餵一次就進化到下一個階段，共四階段。附有給主辦者的 QR code 產生頁。類似戶外尋寶、寶可夢式打卡、電子寵物養成。">
+<meta name="claude:search" content="手機網頁小遊戲：在公園或校園的不同地點貼上 QR code，掃描後完成護眼、活動、深呼吸或打招呼的小任務來餵養陸、海、空三種生物，每餵一次就進化到下一個階段，共四階段。三種生物一起長大，就會解鎖三章校園青春短篇故事。附有給主辦者的 QR code 產生頁。類似戶外尋寶、寶可夢式打卡、電子寵物養成。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: one narrow mobile column. Home = today's progress + three species cards with a 4-stage evolution row. Spot = current form, one task, one timer. Host = QR sheet. */
@@ -110,6 +110,22 @@ nav.tabs a[aria-current="page"]{background:var(--leaf); color:var(--leaf-ink); b
 @keyframes feed{0%{opacity:1; transform:translateY(240px) scale(1)}70%{opacity:1; transform:translateY(0) scale(.65)}100%{opacity:0; transform:translateY(-8px) scale(.15)}}
 
 .note{background:var(--leaf-soft); border-radius:14px; padding:12px 14px; font-size:.9375rem}
+.badge{display:inline-block; font-size:.75rem; font-weight:700; padding:1px 8px; border-radius:99px; background:var(--sun); color:#3A2600; line-height:1.6}
+.storycard{display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; min-height:56px}
+.storycard strong{font-size:1.0625rem}
+.chlist{display:flex; flex-direction:column; gap:12px}
+.chap{display:flex; flex-direction:column; gap:4px; text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+.chap.lock{color:var(--muted)}
+.chap .t{display:flex; gap:8px; align-items:center; font-weight:700; font-size:1.0625rem}
+.reader{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px 18px; display:flex; flex-direction:column; gap:1.1em; min-width:0}
+.reader p{font-size:1.0625rem; line-height:1.95; margin:0; overflow-wrap:anywhere}
+.scene{height:1px; background:var(--line); margin:.7em auto; width:40%}
+.letter{border-left:3px solid var(--sun); background:var(--leaf-soft); border-radius:0 12px 12px 0; padding:12px 16px; display:flex; flex-direction:column; gap:.8em}
+.letter .sign{text-align:right; font-weight:700}
+.unlock{display:flex; flex-direction:column; gap:10px; background:var(--leaf-soft); border-radius:14px; padding:14px; text-align:center}
+.pager{display:flex; gap:12px; justify-content:space-between; align-items:center}
+.pager .btn{text-decoration:none; text-align:center; display:inline-flex; align-items:center; justify-content:center}
+nav.tabs a .badge{margin-left:4px}
 
 .back{align-self:flex-start; text-decoration:none; color:var(--muted); font-size:.9375rem; padding:4px 0}
 .stage{display:flex; flex-direction:column; align-items:center; gap:10px; padding:8px 0 4px; text-align:center}
@@ -207,17 +223,17 @@ function art(realm,i){return '<svg class="art" viewBox="0 0 120 120" aria-hidden
 
 /* ---------- game data ---------- */
 var SPECIES=[
- {id:'land',realm:'陸',stages:[
+ {id:'land',realm:'陸',ch:'查理',stages:[
    {n:'豬鼻祖',what:'豬鼻子',line:'哼哼，我只有一個鼻子，但我早就聞到你來了。'},
    {n:'真豬奶茶',what:'豬頭',line:'我是真豬奶茶，不是珍珠奶茶，請不要搞混。'},
    {n:'豬蒂',what:'整隻豬',line:'我長出身體和四條腿了，可以陪你走路！'},
    {n:'查理',what:'山豬',line:'我是山豬查理。路再遠，我們一起衝。'}]},
- {id:'sea',realm:'海',stages:[
+ {id:'sea',realm:'海',ch:'轟魚',stages:[
    {n:'阿偽',what:'小丑魚',line:'我叫阿偽，長得像小丑魚，但我很認真。'},
    {n:'飄蕩旅人',what:'水母',line:'我跟著水漂，今天漂到你面前了。'},
    {n:'30 萬',what:'海龜',line:'我叫 30 萬。我走得很慢，但每一步都值得。'},
    {n:'大炸彈轟魚',what:'魟魚',line:'筆在手，海我有。今天要把你的名字寫進浪裡。'}]},
- {id:'air',realm:'空',stages:[
+ {id:'air',realm:'空',ch:'浴火',stages:[
    {n:'羽毛仔',what:'羽毛',line:'我只是一根羽毛，風一吹就能飛。'},
    {n:'天使翅',what:'翅膀',line:'我長出翅膀了，雖然還沒有身體。'},
    {n:'優雅小姐',what:'天鵝',line:'我是優雅小姐。走路也請優雅一點。'},
@@ -251,8 +267,8 @@ var SPOTS=[
 var MAXI=3;
 
 var KEY='zoo-walk-v2';
-var S={feeds:{land:0,sea:0,air:0},last:{},days:[],together:0};
-try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); if(o&&o.feeds&&o.last&&o.days){S=o; if(typeof S.together!=='number')S.together=0;}}}catch(e){}
+var S={feeds:{land:0,sea:0,air:0},last:{},days:[],together:0,read:{}};
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); if(o&&o.feeds&&o.last&&o.days){S=o; if(typeof S.together!=='number')S.together=0; if(!S.read)S.read={};}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 function pad(n){return n<10?'0'+n:''+n}
@@ -270,11 +286,57 @@ function species(id){for(var i=0;i<SPECIES.length;i++){if(SPECIES[i].id===id)ret
 function stageIdx(id){return Math.min(MAXI,S.feeds[id]||0)}
 function nextSpot(excl){var t=today();for(var i=0;i<SPOTS.length;i++){var s=SPOTS[i];if(s.id!==excl&&S.last[s.id]!==t)return s}return null}
 
+var STORY=[[{"t":"p","x":"山豬查理和浴火鳳凰從小就是隔壁鄰居，第一次相遇時，山豬查理正蹲在草地上畫畫，浴火鳳凰好奇地湊過去看，卻不小心踩到他的顏料。浴火鳳凰為了賠罪，隔天帶了一盒水彩來找她，從此兩人就常常見面。"},{"t":"p","x":"山豬查理很喜歡畫畫，而浴火鳳凰雖然對畫畫沒有太大的興趣，卻很喜歡看山豬認真畫畫的樣子。每當山豬畫畫時，浴火就會在旁邊哼歌，偶爾也會偷偷把自己畫進山豬的畫裡。後來兩人考上了同一所學校，卻被分到了不同班。選社團時，浴火鳳凰毫不猶豫地跟著山豬加入美術社。放學後，她們總是窩在社辦裡，山豬在畫畫，浴火則是看著他，偶爾還會買些零食一起分享。"},{"t":"p","x":"一切都非常美好直到大炸彈轟魚的邀約⋯⋯"}],[{"t":"p","x":"我走到地下室的社辦，一如往常的只有山豬查理待在角落，埋首於畫布與顏料之間。"},{"t":"p","x":"「你要吃薯不辣嗎？」我嘴巴含著一根薯條，含糊不清地說。"},{"t":"p","x":"「不要，那有夠油的。」她終於把筆放下，「還有，你想在社辦養老鼠嗎？」"},{"t":"p","x":"在她碎碎念數落著社辦不能吃東西前，我轉身離開社辦。其實我雖然是社員，但只是因為山豬的緣故，我總是跟著她。已經看過她一眼，所以準備回家了。"},{"t":"p","x":"走到校門口，剛準備衝過即將轉紅燈的馬路，肩膀突然被一隻手抓住，整個人嚇傻了，心跳整整漏了兩拍。我緊急停下腳步，回頭看到一個瀏海蓋住整張臉的人。"},{"t":"p","x":"「畫、在哪？」我花了大約一秒意識到是山豬社長。再次聲明我是因為盛情難卻，所以加入美術社，實際上是完全和畫畫扯不上邊的人。"},{"t":"p","x":"「差一點了。」"},{"t":"p","x":"「你說是畫紅色的球那幅？」"},{"t":"p","x":"「我以為那是番茄。」"},{"t":"p","x":"「能看出那是圓形已經很偉大了。」她喃喃自語。"},{"t":"p","x":"總之整個社團不超過十個人，事實上除了山豬社長其餘都是幽靈社員。她每學期還是堅持要大家交很多作品（雖然真的沒有人有交），我試過澆熄她的熱情，反而燃燒得更旺了。"},{"t":"p","x":"「好吧，我之後再重新畫一幅就是了。」我其實不明白自己不斷畫出這種毫無成就感的作品，為彼此帶來麻煩的行為，究竟是為什麼能夠繼續。"},{"t":"hr"},{"t":"p","x":"「浴火你要不要陪我去社團？」她是大炸彈轟魚，我的同班同學，是合唱團的。"},{"t":"p","x":"「我嗎？」我感到困惑。"},{"t":"p","x":"「因為今天有多的飲料，你如果能來就幫了大忙了。」"},{"t":"p","x":"「我是沒差啦。」她隨即握著我的手，有點驚嚇和慌張，不過這種情形在女校其實很常見。我們沒有很熟，甚至從高二開學同班以後，講不超過十句話。"},{"t":"p","x":"她仍然沒有放開我的手，暖暖的溫度傳遞到冰冷的掌心，我四處尋找山豬的身影，似乎怕被她看到，但也不太明白自己的內心。"},{"t":"p","x":"「這個給你。」最後我獲得了一杯熱的紅茶拿鐵，她穿梭在合唱教室，我很疑惑可不可以離開。"},{"t":"p","x":"到處尋找大炸彈轟魚，遇到她時，發現她同時也正在找我。「機會難得，要不要一起唱歌？」"},{"t":"p","x":"「真的？」我不知道自己唱得如何，曾經唱過的除了校歌那些，實在屈指可數。"},{"t":"p","x":"「反正只是唱一下，你一定可以。」她偌大的雙眼在雪白皮膚的襯托下，又顯得更耀眼了。"},{"t":"p","x":"我看了拿在她手上的譜，有一群人（我猜這是同聲部的人們）數著節拍，隨即開始了樂曲。"},{"t":"p","x":"一開始是伴奏的角色，在每小節的第一拍、第三拍負責合音，跟另一個聲部相差三度，雖然實際上她們合唱時應該不容易，但單獨練習時不成什麼問題。約八個小節進入主旋律，旋律明顯且因大調的緣故，聽起來很明朗、清澈，我跟著其他人的歌聲走，漫步在五線譜上不同的音符上。"},{"t":"p","x":"我曾經學過很多樂器，不過總是在學了半年之後就發現自己很不擅長，雖然算不上放棄，不過這種學習的經驗不怎麼美好。大概處於「人去上課，靈魂在家」這種模式。"},{"t":"p","x":"歌聲結束的方式簡潔俐落，在寒冬裡唱這種春天氣息的曲子，有一種奇妙的氛圍。"},{"t":"hr"},{"t":"p","x":"「我告訴你喔，我搞不好是歌唱天才。」我一樣在社辦陪山豬畫畫，拿著小說坐在旁邊。"},{"t":"p","x":"「那這樣慘了，美術社即將面臨倒閉危機。」"},{"t":"p","x":"「看來我對社團影響甚大啊。」"},{"t":"p","x":"「是也不是。」山豬看似大而化之、不拘小節，其實很怕孤單。"},{"t":"p","x":"「你要聽我唱歌嗎？」"},{"t":"p","x":"「好啊。」"},{"t":"p","x":"「不唱給你聽。」我突然很想要跟山豬有更多的對話。"},{"t":"p","x":"究竟這是不是純友情，我至今已分不清楚了，就像是戰友、朋友兼家人吧。可是直到我跟著轟魚去唱個，我發現對山豬的情感同時也侷限了自己的朋友圈。要不要踏出這個舒適圈， 雖然沒有標準的解答，但隱隱約約地感覺到，我並不想要度過失去任何一絲少了山豬的時間。"},{"t":"p","x":"「要不要放學一起去吃冰？」轟魚身旁圍著一群朋友，走到我的座位問。"},{"t":"p","x":"我原先也是要去社辦，「合唱團可以吃冰的？」話說今天氣溫只有十三度。"},{"t":"p","x":"「有何不可？」她的周圍總是散發著閃閃發亮的光芒，不論是她這群穿搭閃閃發亮的朋友，或者是她們閃閃發亮的課後活動。"},{"t":"p","x":"她們散發著不可拒絕的壓迫，我於是跟著她們走出校門，約十分鐘後，離開了學校周圍沙漠的範圍，幾間店鋪出現在眼前，平常我不曾走來這裡過。"},{"t":"p","x":"冰店裡滿是放學的人潮，人口密度過高的隱形氣壓使我呼吸困難。滿座的情況，轟魚以清澈、穿透力強的聲音，問了隔壁桌，「請問可以併桌嗎？」不疾不徐、不卑不亢，甚至有一種威嚴卻親切之感。"},{"t":"p","x":"「浴火唱歌超好聽的，天才來也喔。」轟魚毫無預警地戳了我的臉頰，再次令我驚嚇，並沒有反感，只是覺得這個距離感太近了。大家發出感嘆佩服的驚呼聲，不愧是青春女高生們，連驚呼聲都這麼有活力。"},{"t":"hr"},{"t":"p","x":"今天換拿著數學評量，陪著山豬社長畫畫，「不然我也來畫好了。」一方面我對數學厭倦了，一方面想看山豬震驚的反應。"},{"t":"p","x":"「今天怪怪的。」"},{"t":"p","x":"「我覺得你要誇獎我耶。」"},{"t":"p","x":"山豬露出困惑的表情，「拒絕啦。」她的臉有點泛紅。"},{"t":"p","x":"「你難道不感動嗎？我受到社長的感昭而開啟畫畫的興趣耶。」"},{"t":"p","x":"「絕對是不想寫作業驅使吧。」被猜中了一半。「你最近可是閃閃發光的一員呢。」她指的是最近常常跟轟魚出去玩的事情。"},{"t":"p","x":"「大醋桶吃醋了啊。」我故意地向她挑眉。"},{"t":"p","x":"「才沒有，只有你是女同。」"},{"t":"p","x":"「你才女同。」"},{"t":"p","x":"我和山豬沒有很多共同的興趣（應該說本人沒有很多興趣），有時會缺少話題可以聊，但我們比較像是喜歡待在同一個空間的兩個人。"},{"t":"p","x":"最近常常因為心裡想著跟轟魚出去玩比起坐在這裡還有趣而感到罪惡，好像我拋下山豬一樣。"},{"t":"hr"},{"t":"p","x":"今天我發現有一封信放在我桌上。"},{"t":"letter","ps":["嗨，你看到這封信時，應該會覺得小小慌張，不過希望你讀到最後。","我第一次看到你的時候，沒有太多的感覺，單純覺得是一個很隨和的人。不過自從和你一起唱歌，我覺得你總是散發著溫暖的微光，不強烈但彷彿永遠不會熄滅，這讓我對於我們相處的時間，每一秒都洋溢著幸福與笑容。","總之我想要說的是，我似乎有點喜歡你，目前還暫時沒辦法釐清自己的思緒，只是每天來學校最大的動力完全是你。如果你可以不要覺得我是怪人，我就已經很幸運了，我們可以一起常常出去玩。"],"sign":"大炸彈轟魚上"},{"t":"hr"},{"t":"p","x":"的確我很喜歡被她稱讚，她也是第一個這麼肯定我的人，但我同樣也不知道自己心裡所想，而且如果生活被因此束縛，那正是更糟的結果。"},{"t":"p","x":"最近轟魚常常在走廊上牽著我的手，當然這在女校一點也不奇怪，可是我因此躲著山豬，害怕被她問出真實的內心，同時自己也無法擁有去檢視想法的勇氣。我和轟魚最常一起去的莫非是甜點店，她很喜歡拍照，起初自己根本沒有這種習慣，但現在看到好吃的食物就忍不住拿出手機。我似乎漸漸踏出習慣的自己，就像是完全不出門的竟然跟不認識的人打球聊天。"},{"t":"p","x":"突然有一種既充實又空虛的感覺，應該是見不到山豬的緣故。"},{"t":"hr"},{"t":"p","x":"我在午休回教室時看到桌上貼了一張便條紙。「如果你覺得很尷尬，可以不用來找我。」"},{"t":"p","x":"這是沒有署名的留言，但我馬上意識到山豬知道我跟轟魚的事。"},{"t":"p","x":"轟魚每個禮拜出去外面玩，回家要分別前，都會問我：「你覺得我怎麼樣？」我大部分都會迴避敏感的用語，回答「很可愛」、「超漂亮的」這種。前幾天我不小心說錯，說出：「很好懂啊，全世界都知道你喜歡我。」"},{"t":"p","x":"自此之後我們陷入尷尬，所以這個禮拜我還沒和任何人聊天過，渡過稱不上群體生活的第四天了，明天是星期五，聖誕節前夕，應該又是大家歡樂與朋友相處的一天。"},{"t":"p","x":"我沒有擔心過沒人聊天，但現在既和山豬有點邊界，也沒辦法開口和轟魚講話。"},{"t":"p","x":"星期五早上沒有胃口，喝了一整杯牛奶就出門，有點後悔，冰的牛奶弄得肚子很不舒服。"},{"t":"p","x":"到了學校我只能以往前傾、駝背的方式坐著。轟魚經過我時，只說了「不用那麼認真吧，不舒服請假休息就好了啊。」"},{"t":"p","x":"腦袋彷彿一根細線，裝載著各種裝飾，卻在一瞬間被菜刀剁碎。"},{"t":"p","x":"直到走到通往山豬社辦的樓梯口，我才意識到自己的雙腳在行走，疼痛到無法站立，我窩在柱子旁的一隅。"},{"t":"p","x":"「這個給你。」山豬查理拿著一包衛生紙，「超噁的鼻涕都在制服上了。」"},{"t":"p","x":"「才沒有。」"},{"t":"p","x":"「隨便啦，我先走了喔。」"},{"t":"p","x":"我目送著她的背影，眼尾餘光瞄見自己的頭髮上似乎有東西。"},{"t":"p","x":"是一張便條紙，寫著「你想要的時候我就會出現。」"}],[{"t":"p","x":"秋末正午的陽光有些刺眼。浴火剛結束漫長而緊湊的美術社幹部會議，拖著疲憊的步伐推開社辦大門。空無一人的教室裡，空氣中浮動著松節油與熟宣紙的氣味。她走到自己的座位前，卻像對什麼感到驚詫一般，腳步驀地停住。"},{"t":"p","x":"書堆旁端正地放著一罐帶著冷凝水珠的無糖豆漿，身側壓著一只厚實的牛皮紙信封。信封口封著一枚略顯笨拙、卻蓋得端正的深紅火漆印章。"},{"t":"p","x":"浴火有些疑惑地坐下，小心翼翼地揭開火漆，抽出裡面的卡片。映入眼簾的是一行行工整且一筆一劃刻得極深的字跡："},{"t":"letter","ps":["「浴火： 真的很對不起。之前你喝牛奶不舒服、肚子痛得厲害的時候，我卻還沉溺在自己的世界裡，沒有好好關心你、照顧你。對不起，讓妳受委屈了。我以後一定會更用心、更細緻地對待你，我們重新開始、重歸於好好嗎？","（信末空白處，畫著一隻歪歪扭扭卻憨態可掬的魟魚塗鴉，兩隻鰭足小心翼翼地捧著一罐標有『無糖豆漿』的小紙盒，用彩色鉛筆細細疊色，邊緣泛著溫暖柔和的光澤。）","備註：本信在美編與排版上受過查理協助，特此感謝！」"],"sign":null},{"t":"p","x":"看著信紙上那隻呆萌的魟魚，浴火原本緊繃的唇角微微鬆動，心中泛起一陣酸甜。但當目光落在最後那行煞有其事的備註時，她頓時愣住了。"},{"t":"p","x":"查理？山豬社長查理？雖然經歷了先前的波折，她已經和青梅竹馬的查理坦誠相待、確認了相守的心意，對轟魚也早已轉為坦然的朋友與釋懷，但看到轟魚的道歉信上居然出現了查理的名字，浴火心中還是忍不住浮起一陣困惑與莫名的焦慮。"},{"t":"p","x":"「這兩個人……趁我不在時搞了什麼？」帶著這樣的疑惑，浴火快步走向美研社課教室。"},{"t":"p","x":"「山豬社長！這封信上為什麼會有你的名字？」下午放學後的社課教室裡，充盈著輕快的空氣。浴火雙手抱胸，將那封信輕輕拍在查理的畫桌前。"},{"t":"p","x":"正在整理調色盤的查理差點手滑，轉過頭對上浴火探詢的目光，頓時有些心虛地抓了抓短髮，乾笑兩聲。在浴火連珠炮般的追問下，查理終於舉手投降，坦白了約兩個禮拜前發生的那樁令人哭笑不得的往事。"},{"t":"p","x":"「好啦、好啦，我講就是了。事情是這樣的……」查理嘆了口氣，拉開椅子坐下。"},{"t":"p","x":"大約兩週前，意識到自己因為粗心大意與自我沉溺而冷落了浴火，轟魚陷入了深刻的反思。他私下四處詢問浴火周圍的同學、打聽她的喜好。得知浴火腸胃不好、不能喝牛奶但喜歡無糖豆漿，且最重視手作的心意後，轟魚決定親手做一張道歉卡片。"},{"t":"p","x":"然而，合唱團出身、從未接觸過平面設計的轟魚，對美感有著「驚人」的誤解。"},{"t":"p","x":"「那天晚上，他突然帶著草稿跑到社辦堵我，一臉快哭出來的樣子。」查理笑著搖搖頭，「他拿出來的那張初稿，簡直是災難。大紅大藍大紫大黃齊聚一堂的飽和高彩度配色，配上金光閃閃的標題，還在背景畫了滿滿的大紅玫瑰跟愛心，寫著『祝妳安康、感恩有妳』……簡直就像群組裡的長輩圖！他說他熬夜弄了三天，覺得超滿意，但直覺告訴他送出去可能會被妳直接封鎖。」"},{"t":"p","x":"查理本想拒絕，畢竟這可是前情敵。但看著轟魚急得滿頭大汗、雙手合十不斷鞠躬請求，甚至誠懇地說「只要是我能做的，我什麼都願意做」，查理終究是個刀子嘴豆腐心的好人，心一軟，還是答應了。"},{"t":"p","x":"查理花了好幾次放學時間，教轟魚調低色彩飽和度、挑選質感的牛皮紙與火漆，還手把手教他用色鉛筆疊色，把原本像怪獸般歪歪扭扭的魟魚修改得溫馨可愛。"},{"t":"p","x":"聽完查理生動的描述，看著他那既無奈又覺得好笑的笑容，浴火心中的困惑與不安早已消散得無影無蹤，取而代之的是一陣忍不住的失笑。"},{"t":"p","x":"「他這種充滿衝勁、橫衝直撞的個性，倒是從來沒變過……」浴火搖著頭笑道。"},{"t":"p","x":"「蛤？說我嗎？」說曹操曹操到，一個洪亮的聲音突然從門口冒出來。轟魚不知什麼時候已經探頭進了社辦，手裡還拎著一個大帆布袋。"},{"t":"p","x":"「呃呃呃！你什麼時候出現在這裡的？！」被嚇了一大跳的浴火往後彈跳了一大步，差點撞倒旁邊的畫架，驚呼道。"},{"t":"p","x":"「搜哩搜哩！我什麼時候出現的不重要啦，我只是看門沒關緊就……」轟魚一邊摸著後腦勺傻笑，一邊快步走進來。他翻找了一下隨身的帆布袋，掏出一張邊角略微皺摺、寫得密密麻麻的企劃書：「我是來問一個重要問題的。看，我們要不要來試試看辦一場跨社團活動？」"},{"t":"p","x":"浴火接過那張紙，看著標題：《美研社 × 合唱團 聖誕聯合藝文交流日企劃書》。"},{"t":"p","x":"「可是……」浴火皺起眉頭，「這兩個社團的性質完全不一樣吧？一個是靜態繪畫，一個是動態合唱，這樣硬湊在一起不會很奇怪嗎？」"},{"t":"p","x":"「我們可以辦聖誕晚會兼工作坊呀！」轟魚兩眼放光，興致勃勃地手舞足蹈，「放心啦！大家都玩得開心的話，性質不一樣才好玩！只要能打破社團隔閡，誰說畫畫的人不能唱歌，唱歌的人不能拿畫筆？」"},{"t":"p","x":"說著，他一左一右熱情地牽起查理和浴火的手：「而且，我早就想讓你們體會看看合唱的樂趣了！」"},{"t":"p","x":"查理看著轟魚熱切的眼神，有些遲疑地望向浴火，一時不敢輕易答應。轟魚見狀，貼心地鬆開手，退到門口：「好啦，我不逼你們！不然你們再思考一下，討論出結果了再回我！我等你們的好消息！」說完，像陣風似地溜走了。"},{"t":"p","x":"當晚，查理找來浴火與其他美研幹部開會商量。「其實……」查理分析道，「美研社一向缺人，地社和新生招募沒有多加宣傳，沒辦法吸引太多人。如果合唱團的人能透過這次合作，體會到畫畫的有趣之處，說不定能為我們美研增添一些地社新血呢。」幾位幹部一聽，紛紛點頭表示贊同。最終，大家一致通過了這次跨社團合作。"},{"t":"p","x":"得知對方同意的轟魚喜形於色，在合唱團社辦裡高興得差點跳起來。他以極高的效率召集合唱團幹部，正式啟動籌備。"},{"t":"p","x":"轟魚作為活動總召，展現出驚人的活力，負責構思各種破冰小遊戲與聖誕趣味互動；浴火、查理與美研幹部則挑起大樑，負責視覺設計、聖誕海報繪製與現場場地布置。"},{"t":"p","x":"那陣子，校園的走廊上常能看到他們穿梭的身影。雖然各自在不同的社辦忙碌，但透過活動流程表、宣傳海報與物資清單，三人的心靈彷彿在不知不覺中重新緊密連繫在一起。"},{"t":"p","x":"活動當天終於到來，上午是「美研體驗課」。合唱團的社員們平時拿慣了樂譜，第一次坐在畫架前，紛紛顯得有些侷促。浴火站在講台前，溫柔地引導大家抓型與水彩疊色： 「大家不要怕，畫圖的時候，先把整張畫面以自己方便抓位的方式切線，定出最高點、最低點、最左點、最右點以及主要的轉折點，最後用直線段把他們連起來，這就是最基礎的『定點抓型法』……」"},{"t":"p","x":"台下的社員們笨拙地握著鉛筆，遇到卡關或抓不準比例的人，浴火便走下台，俯身教導學員調整線條，查理則在一旁幫忙示範水彩水分與色彩重疊的技巧。看著自己能從零將一張白紙，逐漸暈染出富有層次的聖誕紅與冬日景致，合唱團的團員們發出陣陣驚呼：「天啊！我居然也畫得出來！」"},{"t":"p","x":"下午則輪到「合唱團時間」。合唱團的指揮老師是有名的「刀子嘴豆腐心」，站在台上神情嚴肅地教導美研社員運用腹式呼吸、正確發力與咬字發聲。起初部分社員們不習慣歌唱，聲音，甚至有人小聲嘟囔「我音癡，真的不適合唱歌」。這時，轟魚立刻笑著湊過去鼓勵大家：「沒關係！唱歌比起唱得完美前，要先唱得快樂！來，跟著我一起阿、阿、阿地練習發聲……對！就是這樣，把氣送出來！」在轟魚源源不絕的活力與親切帶動下，大家逐漸放開喉嚨。最後合唱團與美研社齊聲合唱聖誕主題曲時，連嚴厲的指揮老師都難得露出了笑容，對大家說了一句：「還行，比我預想的好一點。」"},{"t":"p","x":"這句話，對所有籌備人員來說，簡直是至高無上的讚美。"},{"t":"p","x":"當晚，熱鬧的小餐館包廂裡，桌上擺滿了熱騰騰的炸物、烤肉與火鍋，慶功宴的氣氛熱烈無比。"},{"t":"p","x":"「你們兩個看！我有最後大合唱表演的影片喔！」轟魚興奮地滑著手機，將螢幕湊到浴火和查理中間。"},{"t":"p","x":"「你什麼時候錄的？下午你不是在第一排唱歌嗎？」查理驚訝地問。「嘿嘿，轟魚有尾巴（暗樁）嘛！我拜託學妹在後排架了腳架錄的，趕快來看！」轟魚得意地眨眨眼。"},{"t":"p","x":"三人擠在一塊，頭碰著頭看著小小的螢幕。影片裡，平日安靜的美研社員和活潑的合唱團員並肩站立，在溫暖的聖誕燈光下，一起隨著節奏搖擺、縱情歌唱，每個人臉上都洋溢著發自內心的純粹笑容。"},{"t":"p","x":"看著看著，受現場熱烈氣氛的薰陶，轟魚忍不住跟著影片裡的旋律，輕聲哼唱起這次活動的主題曲。奇妙的是，坐在一旁的浴火自然而然地接上了中音部的和聲，而查理在片刻的怔愣後，也笑著加入了低沉穩健的低音部。"},{"t":"p","x":"三個人的聲音交疊在一起，沒有伴奏，卻和諧得不可思議。"},{"t":"p","x":"慶功宴的熱氣與歡笑在包廂中迴盪，飄揚的不僅僅是食物的香氣、三人的合聲，更有那份歷經青澀、誤會與理解後，重新凝聚、堅不可摧的真摯情誼。"}]];
+var CHN=['第一章','第二章','第三章'];
+function chn(n){return CHN[n-1]||('第 '+n+' 章');}
+function storiesUnlocked(){return Math.max(0,Math.min(STORY.length,S.feeds.land,S.feeds.sea,S.feeds.air));}
+function hasNewStory(){for(var i=1;i<=storiesUnlocked();i++){if(!S.read[i])return true;}return false;}
+function form(sp,i){var g=sp.stages[i]; return g.n===sp.ch?g.what:g.n+'（'+g.what+'）';}
+function needText(n){
+  var lag=SPECIES.filter(function(x){return stageIdx(x.id)<n}).map(function(x){return x.ch});
+  return '三位夥伴都進化到第 '+(n+1)+' 階段就能讀。還差：'+lag.join('、')+'。';
+}
+function storyUnlockHtml(n){
+  return '<div class="unlock"><strong>新故事解鎖：'+chn(n)+'</strong><a class="btn" style="text-align:center;text-decoration:none" href="#story-'+n+'">現在閱讀</a></div>';
+}
+function storyTeaser(){
+  var un=storiesUnlocked();
+  return '<a class="storycard" href="#story"><div><strong>故事書</strong><div class="small">已解鎖 '+un+' / '+STORY.length+' 章</div></div>'+(hasNewStory()?'<span class="badge">有新故事</span>':'<span aria-hidden="true">→</span>')+'</a>';
+}
+function storyListView(){
+  var un=storiesUnlocked();
+  var items=STORY.map(function(blocks,i){
+    var n=i+1;
+    if(n<=un){
+      var first=''; for(var k=0;k<blocks.length;k++){if(blocks[k].t==='p'){first=blocks[k].x;break;}}
+      var snip=first.length>34?first.slice(0,34)+'…':first;
+      return '<a class="chap" href="#story-'+n+'"><div class="t"><span>'+chn(n)+'</span>'+(S.read[n]?'':'<span class="badge">新</span>')+'</div><p class="small">'+esc(snip)+'</p></a>';
+    }
+    return '<div class="chap lock"><div class="t"><span>'+chn(n)+'</span><span class="chip">未解鎖</span></div><p class="small">'+esc(needText(n))+'</p></div>';
+  }).join('');
+  return nav('story')+'<header><h2>故事書</h2><p class="lead">三位夥伴一起長大，故事就會一章一章打開。</p></header><div class="chlist">'+items+'</div>';
+}
+function storyView(n){
+  var un=storiesUnlocked();
+  if(n>un){
+    return '<a class="back" href="#story">← 故事書</a><section class="task"><h2>'+chn(n)+'還沒解鎖</h2><p class="steps">'+esc(needText(n))+'</p><a class="btn ghost" style="text-align:center;text-decoration:none" href="#home">回到我的動物</a></section>';
+  }
+  S.read[n]=1; save();
+  var html=STORY[n-1].map(function(b){
+    if(b.t==='hr') return '<div class="scene" role="separator"></div>';
+    if(b.t==='letter') return '<div class="letter">'+b.ps.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+(b.sign?'<p class="sign">'+esc(b.sign)+'</p>':'')+'</div>';
+    return '<p>'+esc(b.x)+'</p>';
+  }).join('');
+  var right=n<STORY.length?(n+1<=un?'<a class="btn" href="#story-'+(n+1)+'">下一章</a>':'<span class="small">下一章還沒解鎖</span>'):'<a class="btn ghost" href="#story">回到故事書</a>';
+  var pager='<div class="pager">'+(n>1?'<a class="btn ghost" href="#story-'+(n-1)+'">上一章</a>':'<span></span>')+right+'</div>';
+  return '<a class="back" href="#story">← 故事書</a><article class="reader"><header><h2>'+chn(n)+'</h2></header>'+html+'</article>'+pager;
+}
+
 var app=document.getElementById('app');
 var timer=null, endAt=0, state='idle', partner=false, result=null, resetArm=false;
 
 function nav(cur){
-  return '<nav class="tabs" aria-label="主選單"><a href="#home"'+(cur==='home'?' aria-current="page"':'')+'>我的動物</a><a href="#host"'+(cur==='host'?' aria-current="page"':'')+'>主辦者</a></nav>';
+  return '<nav class="tabs" aria-label="主選單"><a href="#home"'+(cur==='home'?' aria-current="page"':'')+'>我的動物</a><a href="#story"'+(cur==='story'?' aria-current="page"':'')+'>故事書'+(hasNewStory()?'<span class="badge">新</span>':'')+'</a><a href="#host"'+(cur==='host'?' aria-current="page"':'')+'>主辦者</a></nav>';
 }
 
 function speciesCard(sp){
@@ -288,7 +350,7 @@ function speciesCard(sp){
     return '<a class="spot" href="#spot-'+s.id+'"><span>'+esc(s.spot)+'</span><span class="chip '+s.tag+'">'+s.tagName+'</span>'+(d?'<span class="chip ok">今天已餵</span>':'')+'</a>';
   }).join('');
   return '<section class="sp" aria-label="'+sp.realm+'">'+
-    '<div class="sphead"><div class="pic big '+sp.id+'">'+art(sp.id,idx)+'</div><div class="spinfo"><span class="chip '+sp.id+'">'+sp.realm+'</span><h2>'+esc(cur.n)+'</h2><p class="small">第 '+(idx+1)+' / 4 階段'+(idx===MAXI?'，最終型態':'')+'</p></div></div>'+
+    '<div class="sphead"><div class="pic big '+sp.id+'">'+art(sp.id,idx)+'</div><div class="spinfo"><span class="chip '+sp.id+'">'+sp.realm+'</span><h2>'+esc(sp.ch)+'</h2><p class="small">'+esc(form(sp,idx))+'・第 '+(idx+1)+' / 4 階段'+(idx===MAXI?'，最終型態':'')+'</p></div></div>'+
     '<ol class="evo">'+evo+'</ol>'+
     '<div class="food"><img src="'+FOODS[sp.id].img+'" alt="" width="48" height="48"><div><span class="small">最愛吃</span><div class="fn">'+esc(FOODS[sp.id].n)+'</div></div></div>'+
     '<div class="spots">'+spots+'</div></section>';
@@ -302,7 +364,7 @@ function homeView(){
   return nav('home')+
    '<header><h1>走走動物園</h1><p class="lead">走到有 QR code 的地方，掃一掃、做個小任務，就能餵牠。每餵一次，牠就進化到下一個階段。</p></header>'+
    '<section class="prog" aria-label="今天的進度"><div class="big"><span class="n">'+done+'</span><span class="of">/ '+SPOTS.length+' 個地點，今天已拜訪</span></div><div class="pips">'+pips+'</div><p class="small">'+(st>0?'已連續走了 '+st+' 天':'今天開始第一天')+'・和別人一起完成 '+S.together+' 次</p></section>'+
-   SPECIES.map(speciesCard).join('')+
+   storyTeaser()+SPECIES.map(speciesCard).join('')+
    '<p class="note">看手機超過 20 分鐘，就看 6 公尺外的東西 20 秒。把手機收起來，走去下一個 QR code。沒有 QR code 時，也可以直接點上面的地點試玩。</p>'+
    '<p class="small">進度存在這支手機的瀏覽器裡。每個地點每天可以餵一次。身體不舒服時不要勉強，並留意四周的人和車輛。</p>';
 }
@@ -318,14 +380,14 @@ function spotView(sp){
     var nx=nextSpot(sp.id), head;
     if(result&&result.id===sp.id&&result.evolved){
       var a=spc.stages[result.from], b=spc.stages[result.to];
-      head='<div class="reward"><p class="small">吃下「'+esc(FOODS[sp.sp].n)+'」，進化了！</p><div class="evoRow"><div class="pic md '+spc.id+'">'+art(spc.id,result.from)+'</div><span aria-hidden="true">→</span><div class="pic md '+spc.id+'">'+art(spc.id,result.to)+'</div></div><p>'+esc(a.n)+' 變成了</p><div class="newname">'+esc(b.n)+'</div></div>';
+      head='<div class="reward"><p class="small">吃下「'+esc(FOODS[sp.sp].n)+'」，進化了！</p><div class="evoRow"><div class="pic md '+spc.id+'">'+art(spc.id,result.from)+'</div><span aria-hidden="true">→</span><div class="pic md '+spc.id+'">'+art(spc.id,result.to)+'</div></div><p>'+esc(spc.ch)+'從「'+esc(a.n)+'」變成了</p><div class="newname">'+esc(b.n)+'</div></div>';
     }else if(result&&result.id===sp.id){
-      head='<div class="reward"><p class="newname">'+esc(cur.n)+'</p><p>已經是最終型態，牠吃得很開心。</p></div>';
+      head='<div class="reward"><p class="newname">'+esc(spc.ch)+'</p><p>已經是最終型態，牠吃得很開心。</p></div>';
     }else{
       head='<div class="reward"><p>今天已經餵過這裡了，明天再來。</p></div>';
     }
     var nextHtml=nx?'<a class="btn" style="text-align:center;text-decoration:none" href="#spot-'+nx.id+'">下一站：'+esc(nx.spot)+'</a>':'<p class="note">今天六個地點都走完了，明天再來吧。</p>';
-    body='<section class="task">'+head+nextHtml+'<a class="btn ghost" style="text-align:center;text-decoration:none" href="#home">回到我的動物</a></section>';
+    body='<section class="task">'+head+(result&&result.id===sp.id&&result.story?storyUnlockHtml(result.story):'')+nextHtml+'<a class="btn ghost" style="text-align:center;text-decoration:none" href="#home">回到我的動物</a></section>';
   }else{
     var meta='<div class="meta"><span class="chip '+sp.tag+'">'+sp.tagName+'</span><span class="small">約 '+sp.sec+' 秒</span></div>';
     var core='<h2>'+esc(sp.title)+'</h2><p class="steps">'+esc(sp.steps)+'</p>';
@@ -337,13 +399,13 @@ function spotView(sp){
     }else if(state==='running'){
       body='<section class="task">'+meta+core+ringHtml(sp.sec)+'<button class="btn ghost" id="stop" type="button">重新開始</button></section>';
     }else{
-      body='<section class="task">'+meta+'<h2>做完了！</h2><p class="steps">'+esc(cur.n)+'在等你。</p>'+'<div class="food big"><img src="'+FOODS[sp.sp].img+'" alt="" width="84" height="84"><div><span class="small">今天的點心</span><div class="fn">'+esc(FOODS[sp.sp].n)+'</div></div></div>'+
-       '<button class="btn" id="claim" type="button">餵給'+esc(cur.n)+'</button></section>';
+      body='<section class="task">'+meta+'<h2>做完了！</h2><p class="steps">'+esc(spc.ch)+'在等你。</p>'+'<div class="food big"><img src="'+FOODS[sp.sp].img+'" alt="" width="84" height="84"><div><span class="small">今天的點心</span><div class="fn">'+esc(FOODS[sp.sp].n)+'</div></div></div>'+
+       '<button class="btn" id="claim" type="button">餵給'+esc(spc.ch)+'</button></section>';
     }
   }
   return '<a class="back" href="#home">← 回到我的動物</a>'+
    '<section class="stage"><div class="pic huge animal '+spc.id+'">'+art(spc.id,idx)+'</div>'+(state==='ready'&&!doneT?'<img id="fly" class="fly" src="'+FOODS[sp.sp].img+'" alt="" hidden>':'')+
-   '<div class="who">'+esc(cur.n)+'<span>'+spc.realm+'・'+esc(sp.spot)+'</span></div>'+
+   '<div class="who">'+esc(spc.ch)+'<span>'+spc.realm+'・'+esc(sp.spot)+'</span></div><p class="small">目前型態：'+esc(form(spc,idx))+'</p>'+
    '<div class="bubble">'+esc(cur.line)+'</div></section>'+body;
 }
 
@@ -371,11 +433,11 @@ function bindSpot(sp){
     if(wait){fly.hidden=false; fly.classList.add('go');}
     setTimeout(function(){
     var from=stageIdx(sp.sp), to=Math.min(MAXI,from+1);
-    S.feeds[sp.sp]=to; S.last[sp.id]=today();
+    var sb=storiesUnlocked(); S.feeds[sp.sp]=to; S.last[sp.id]=today();
     if(partner) S.together=(S.together||0)+1;
     if(S.days.indexOf(today())<0) S.days.push(today());
     save();
-    result={id:sp.id,from:from,to:to,evolved:to>from};
+    var sa=storiesUnlocked(); result={id:sp.id,from:from,to:to,evolved:to>from,story:sa>sb?sa:0};
     state='idle'; partner=false; render();
     },wait);
   });
@@ -429,7 +491,7 @@ function bindHost(){
   });
   document.getElementById('reset').addEventListener('click',function(){
     if(!resetArm){resetArm=true;render();return;}
-    S={feeds:{land:0,sea:0,air:0},last:{},days:[],together:0}; save(); resetArm=false; result=null; render();
+    S={feeds:{land:0,sea:0,air:0},last:{},days:[],together:0,read:{}}; save(); resetArm=false; result=null; render();
   });
 }
 
@@ -437,6 +499,8 @@ function bindHost(){
 function render(){
   var h=location.hash.slice(1), sp=h.indexOf('spot-')===0?find(h.slice(5)):null;
   if(sp){ app.innerHTML=spotView(sp); bindSpot(sp); }
+  else if(h==='story'){ app.innerHTML=storyListView(); }
+  else if(/^story-[1-3]$/.test(h)){ app.innerHTML=storyView(+h.slice(6)); }
   else if(h==='host'){ app.innerHTML=hostView(); bindHost(); }
   else { app.innerHTML=homeView(); }
 }
